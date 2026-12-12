@@ -1,0 +1,107 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.page__header {
+  display: flex;
+  justify-content: center;
+  padding-block: 50px 40px;
+}
+
+/* Phones: a white sheet that runs to the bottom of the screen */
+.calculator {
+  display: grid;
+  flex: 1 0 auto;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  padding: 34px 24px;
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  background-color: var(--color-surface);
+  box-shadow: 0 32px 43px rgb(79 166 175 / 20%);
+}
+
+.calculator__form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  align-content: start;
+  padding-inline: 8px;
+}
+
+/* The white sheet continues behind the footer on phones */
+.attribution {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background-color: var(--color-surface);
+  color: var(--color-footer);
+  font-size: 0.6875rem;
+  text-align: center;
+}
+
+.attribution p {
+  padding: 16px;
+}
+
+.attribution a {
+  color: var(--color-panel);
+  text-underline-offset: 2px;
+}
+
+.attribution a:hover {
+  text-decoration-thickness: 2px;
+}
+
+@media (width >= 40em) {
+  .calculator {
+    flex: 0 0 auto;
+    gap: 40px;
+    width: min(100% - 32px, 608px);
+    margin-inline: auto;
+    padding: 54px 75px;
+    border-radius: var(--radius-card);
+  }
+
+  .calculator__form {
+    gap: 24px;
+    padding-inline: 0;
+  }
+
+  .attribution {
+    flex: 1 0 auto;
+    background-color: transparent;
+  }
+}
+
+/* Desktop: fields and results side by side, the whole block centred in the window */
+@media (width >= 60em) {
+  /* The design leaves 163px above the logo and 239px below the card, so the free
+     height is shared in that ratio; the footer takes the lower part */
+  .page::before {
+    flex: 163 0 0;
+    content: '';
+  }
+
+  .page__header {
+    padding-block: 0 87px;
+  }
+
+  .calculator {
+    grid-template-columns: minmax(0, 379px) minmax(0, 413px);
+    gap: 48px;
+    align-items: center;
+    width: 920px;
+    padding: 32px 40px;
+  }
+
+  .calculator__form {
+    gap: 40px;
+  }
+
+  .attribution {
+    flex: 239 0 0;
+  }
+}
