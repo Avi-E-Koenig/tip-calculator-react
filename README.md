@@ -42,7 +42,7 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: [My Frontend Mentor solutions](https://www.frontendmentor.io/profile/Avi-E-Koenig?tab=solutions)
+- Solution URL: [My solution on Frontend Mentor](https://www.frontendmentor.io/solutions/tip-calculator-in-react-built-test-first-with-vitest-88-tests-ECDRA1WrFt)
 - Repository URL: [github.com/Avi-E-Koenig/tip-calculator-react](https://github.com/Avi-E-Koenig/tip-calculator-react)
 - Live Site URL: [avi-e-koenig.github.io/tip-calculator-react](https://avi-e-koenig.github.io/tip-calculator-react/)
 
