@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
+import userEvent, { type UserEvent } from '@testing-library/user-event';
 import { App } from './App';
 import * as calculator from './calculator/splitBill';
 
@@ -105,5 +105,60 @@ describe('App', () => {
     await user.type(people(), '3');
     expect(people()).toBeValid();
     expect(people()).not.toHaveAccessibleDescription();
+  });
+
+  describe('Reset', () => {
+    const reset = () => screen.getByRole('button', { name: 'Reset' });
+
+    it('is disabled until something is entered', async () => {
+      const user = setup();
+      expect(reset()).toBeDisabled();
+
+      await user.type(people(), '4');
+      expect(reset()).toBeEnabled();
+
+      await user.clear(people());
+      expect(reset()).toBeDisabled();
+    });
+
+    it.each([
+      { choice: 'a preset tip', choose: (user: UserEvent) => user.click(preset('5%')) },
+      { choice: 'an invalid bill', choose: (user: UserEvent) => user.type(bill(), 'abc') },
+    ])('is enabled by $choice alone', async ({ choose }) => {
+      const user = setup();
+
+      await choose(user);
+
+      expect(reset()).toBeEnabled();
+    });
+
+    it('clears every field and moves the focus to the bill', async () => {
+      const user = setup();
+      await user.type(bill(), '142.55');
+      await user.click(preset('15%'));
+      await user.type(people(), '5');
+
+      await user.click(reset());
+
+      expect(bill()).toHaveValue('');
+      expect(preset('15%')).not.toBeChecked();
+      expect(people()).toHaveValue('');
+      expect(amounts()).toEqual(['$0.00', '$0.00']);
+      expect(reset()).toBeDisabled();
+      expect(bill()).toHaveFocus();
+    });
+
+    it('clears errors and a custom tip', async () => {
+      const user = setup();
+      await user.type(bill(), 'abc');
+      await user.type(customTip(), '-1');
+
+      await user.click(reset());
+
+      [bill(), customTip()].forEach((input) => {
+        expect(input).toHaveValue('');
+        expect(input).toBeValid();
+      });
+    });
   });
 });

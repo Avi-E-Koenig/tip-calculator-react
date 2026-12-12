@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import dollarIcon from './assets/icon-dollar.svg';
 import personIcon from './assets/icon-person.svg';
 import logo from './assets/logo.svg';
@@ -16,6 +16,7 @@ export function App() {
   const [bill, setBill] = useState('');
   const [tip, setTip] = useState(NO_TIP);
   const [people, setPeople] = useState('');
+  const billInput = useRef<HTMLInputElement>(null);
 
   const billReading = readBill(bill);
   const tipReading = readTipPercent(tip.text);
@@ -25,6 +26,16 @@ export function App() {
     billReading.value !== null && tipReading.value !== null && peopleReading.value !== null
       ? splitBill(billReading.value, tipReading.value, peopleReading.value)
       : null;
+
+  const canReset = [bill, tip.text, people].some((text) => text !== '');
+
+  function handleReset() {
+    setBill('');
+    setTip(NO_TIP);
+    setPeople('');
+    // Reset is about to be disabled, which would drop the keyboard focus
+    billInput.current?.focus();
+  }
 
   return (
     <div className="page">
@@ -44,6 +55,7 @@ export function App() {
             value={bill}
             error={billReading.error}
             onChange={setBill}
+            ref={billInput}
           />
           <TipSelector tip={tip} error={tipReading.error} onChange={setTip} />
           <NumberField
@@ -56,7 +68,7 @@ export function App() {
             onChange={setPeople}
           />
         </form>
-        <Results split={split} canReset={false} onReset={() => {}} />
+        <Results split={split} canReset={canReset} onReset={handleReset} />
       </main>
 
       <footer className="attribution">
