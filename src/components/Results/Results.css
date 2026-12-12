@@ -1,0 +1,99 @@
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 30px 23px;
+  border-radius: var(--radius-panel);
+  background-color: var(--color-panel);
+}
+
+.results__list {
+  display: grid;
+  gap: 24px;
+}
+
+.results__row {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.results__label {
+  display: grid;
+  color: var(--color-surface);
+}
+
+.results__per {
+  color: var(--color-per-person);
+  font-size: var(--text-small);
+  line-height: 1.4615;
+}
+
+/* Long amounts wrap onto their own line, and break if even that is too short */
+.results__amount {
+  margin-left: auto;
+  color: var(--color-accent);
+  font-size: min(var(--text-amount), 12vw);
+  letter-spacing: -0.67px;
+  line-height: 1.47;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+.results__reset {
+  min-height: 48px;
+  margin-top: auto;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background-color: var(--color-accent);
+  color: var(--color-panel);
+  font-size: var(--text-button);
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.results__reset:hover {
+  background-color: var(--color-accent-soft);
+}
+
+.results__reset:focus-visible {
+  outline-color: var(--color-accent-soft);
+}
+
+.results__reset:disabled {
+  background-color: var(--color-disabled);
+  color: var(--color-disabled-text);
+  cursor: not-allowed;
+}
+
+@media (width >= 40em) {
+  .results {
+    gap: 16px;
+    padding: 43px 47px;
+  }
+
+  .results__list {
+    gap: 8px;
+  }
+
+  .results__amount {
+    font-size: var(--text-amount-large);
+    letter-spacing: -1px;
+    line-height: 1.48;
+  }
+}
+
+@media (width >= 60em) {
+  .results {
+    gap: 32px;
+    min-height: 417px;
+    padding: 37.5px 40px;
+  }
+
+  .results__list {
+    gap: 24px;
+  }
+}
