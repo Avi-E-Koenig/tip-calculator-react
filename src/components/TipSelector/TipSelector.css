@@ -1,0 +1,86 @@
+/* Floated, because a legend is otherwise placed outside the normal layout of its fieldset */
+.tip-selector__legend {
+  float: left;
+}
+
+.tip-selector__error {
+  color: var(--color-error-text);
+  text-align: right;
+}
+
+/* 7rem columns give 2 per row on phones and 3 on wider screens, as designed,
+   and fewer when the text is enlarged, so "Custom" still fits */
+.tip-selector__options {
+  clear: both;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+  gap: 16px;
+  padding-top: 8px;
+}
+
+.tip-selector__preset {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  padding: 6px 8px;
+  border-radius: var(--radius-control);
+  background-color: var(--color-panel);
+  color: var(--color-surface);
+  font-size: var(--text-input);
+  line-height: 1.5;
+}
+
+.tip-selector__preset:hover {
+  background-color: var(--color-accent-soft);
+  color: var(--color-panel);
+}
+
+.tip-selector__preset:has(:checked) {
+  background-color: var(--color-accent);
+  color: var(--color-panel);
+}
+
+/* Covers the button instead of being hidden, so screen readers find it where it is on screen */
+.tip-selector__radio {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  border-radius: inherit;
+  appearance: none;
+  cursor: pointer;
+}
+
+.tip-selector__custom {
+  width: 100%;
+  min-height: 48px;
+  padding: 4px 8px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-control);
+  background-color: var(--color-input);
+  color: var(--color-panel);
+  font-size: var(--text-input);
+  line-height: 1.5;
+  text-align: right;
+  cursor: pointer;
+}
+
+.tip-selector__custom::placeholder {
+  color: var(--color-custom-placeholder);
+  opacity: 1;
+  text-align: center;
+}
+
+.tip-selector__custom:hover,
+.tip-selector__custom:focus {
+  border-color: var(--color-accent);
+}
+
+.tip-selector__custom[aria-invalid='true'] {
+  border-color: var(--color-error-edge);
+}
+
+.tip-selector__custom:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 0;
+}
