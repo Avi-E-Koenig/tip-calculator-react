@@ -1,0 +1,63 @@
+.number-field {
+  display: grid;
+  gap: 8px;
+}
+
+.number-field__header {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 16px;
+  justify-content: space-between;
+}
+
+.number-field__error {
+  margin-left: auto;
+  color: var(--color-error-text);
+  text-align: right;
+}
+
+.number-field__box {
+  position: relative;
+}
+
+/* The input covers the icon, so a click on it still lands in the field */
+.number-field__icon {
+  position: absolute;
+  top: 50%;
+  left: 19px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.number-field__input {
+  width: 100%;
+  padding: 4px 16px 4px 40px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-control);
+  background-color: var(--color-input);
+  color: var(--color-panel);
+  font-size: var(--text-input);
+  line-height: 1.5;
+  text-align: right;
+  cursor: pointer;
+}
+
+.number-field__input::placeholder {
+  color: var(--color-placeholder);
+  opacity: 1;
+}
+
+.number-field__input:hover,
+.number-field__input:focus {
+  border-color: var(--color-accent);
+}
+
+.number-field__input[aria-invalid='true'] {
+  border-color: var(--color-error-edge);
+}
+
+/* The design's green border is 2.1:1 on the input; the dark ring around it is what meets 3:1 */
+.number-field__input:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 0;
+}
