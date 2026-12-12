@@ -1,106 +1,170 @@
-# Frontend Mentor - Tip calculator app
+# Frontend Mentor - Tip calculator app solution
 
-![Design preview for the Tip calculator app coding challenge](./preview.jpg)
+This is a solution to the [Tip calculator app challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/tip-calculator-app-ugJNGbJUX). Frontend Mentor challenges help you improve your coding skills by building realistic projects.
 
-## Welcome! 👋
+## Table of contents
 
-Thanks for checking out this front-end coding challenge.
+- [Overview](#overview)
+  - [The challenge](#the-challenge)
+  - [Screenshot](#screenshot)
+  - [Links](#links)
+- [My process](#my-process)
+  - [Built with](#built-with)
+  - [Running it locally](#running-it-locally)
+  - [Component breakdown](#component-breakdown)
+  - [How it is tested](#how-it-is-tested)
+  - [Where I changed the design](#where-i-changed-the-design)
+  - [Decisions the design left open](#decisions-the-design-left-open)
+  - [What tripped me up](#what-tripped-me-up)
+  - [What I learned](#what-i-learned)
+  - [Checks](#checks)
+  - [Continued development](#continued-development)
+  - [AI Collaboration](#ai-collaboration)
+- [Author](#author)
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects.
+## Overview
 
-**To do this challenge, you need a basic understanding of HTML, CSS and JavaScript.**
+A tip calculator that splits a bill, tip included, between any number of people and updates as you type. Built test-first in React as the first project of Frontend Mentor's front-end testing path. I had already built this challenge [in vanilla TypeScript](https://github.com/Avi-E-Koenig/tip-calculator-app) without any tests; this version starts from the tests.
 
-## The challenge
+### The challenge
 
-Your challenge is to build out this tip calculator app and get it looking as close to the design as possible.
-
-You can use any tools you like to help you complete the challenge. So if you've got something you'd like to practice, feel free to give it a go.
-
-Your users should be able to:
+Users should be able to:
 
 - View the optimal layout for the app depending on their device's screen size
 - See hover states for all interactive elements on the page
 - Calculate the correct tip and total cost of the bill per person
 
-### Want some support on the challenge? 
+### Screenshot
 
-[Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+![The calculator at 1440px: a bill of 142.55, the 15% tip selected and 5 people on the left; on the right a dark green panel with a tip of $4.28 and a total of $32.79 per person](./screenshots/desktop.jpg)
 
-## Where to find everything
+<img src="./screenshots/mobile.jpg" alt="The calculator on a 375px phone with a custom tip of 40 and 0 people: the people field has an orange border and the message 'Can't be zero', and both results read $0.00" width="375">
 
-Your task is to build out the project to the designs inside the `/design` folder. You will find both a mobile and a desktop version of the design. 
+### Links
 
-The designs are in JPG static format. Using JPGs will mean that you'll need to use your best judgment for styles such as `font-size`, `padding` and `margin`. 
+- Solution URL: [My Frontend Mentor solutions](https://www.frontendmentor.io/profile/Avi-E-Koenig?tab=solutions)
+- Repository URL: [github.com/Avi-E-Koenig/tip-calculator-react](https://github.com/Avi-E-Koenig/tip-calculator-react)
+- Live Site URL: [avi-e-koenig.github.io/tip-calculator-react](https://avi-e-koenig.github.io/tip-calculator-react/)
 
-If you would like the Figma design file to gain experience using professional tools and build more accurate projects faster, you can [subscribe as a PRO member](https://www.frontendmentor.io/pro).
+## My process
 
-You will find all the required assets in the `/images` folder. The assets are already optimized.
+### Built with
 
-There is also a `style-guide.md` file containing the information you'll need, such as color palette and fonts.
+- React 19 and TypeScript (strict), built with Vite
+- Vitest, Testing Library, user-event and jsdom
+- Plain CSS: one stylesheet per component, BEM class names, design tokens as custom properties
+- oxlint, Stylelint and Prettier
+- Space Mono, self-hosted
+- GitHub Actions to build and deploy to GitHub Pages
 
-## Using AI coding assistants
+### Running it locally
 
-We've included two files to help you if you're using AI coding assistants (like Claude, GitHub Copilot, Cursor, etc.) while working on this challenge:
+```bash
+npm ci
+npm run dev      # Vite dev server
+npm test         # Vitest
+npm run build    # tsc -b, then vite build into dist/
+```
 
-- `AGENTS.md` - Contains detailed instructions for AI assistants on how to help you with this challenge. It's tailored to this challenge's difficulty level, so the AI will provide guidance appropriate to your learning stage—offering more support for beginner challenges and encouraging more independence on advanced ones.
-- `CLAUDE.md` - A pointer file that directs Claude-based tools to the AGENTS.md instructions.
+### Component breakdown
 
-**How to use them:** You don't need to do anything! These files are automatically detected by most AI coding tools. The AI will read them and adjust its behavior to be a better learning partner—guiding you toward solutions rather than just giving you the answers.
+```text
+App                  what the user typed or chose (useState)
+├─ NumberField ×2    bill and people: label, icon, input, error
+├─ TipSelector       five preset tips and a custom one
+└─ Results           the two amounts, the spoken result, Reset
+```
 
-**Note:** These files are designed to help you *learn*, not to do the work for you. The AI is instructed to ask questions, give hints, and explain concepts rather than writing complete solutions.
+The calculation lives in pure functions, outside the components:
 
-## Building your project
+- [`splitBill.ts`](./src/calculator/splitBill.ts): the tip and total per person
+- [`fields.ts`](./src/calculator/fields.ts): what a field's text means, either a number, an error or not filled in yet
+- [`formatCurrency.ts`](./src/calculator/formatCurrency.ts): the dollar amounts
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+`App` stores only the text of the fields and the chosen tip. Numbers, errors and results are worked out from them on every render, so nothing can get out of step.
 
-1. Initialize your project as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/).
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+### How it is tested
 
-## Deploying your project
+There are 88 tests. I wrote each unit's tests before its code and watched them fail first.
 
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
+| What                        | How                                                                                                                                                           |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The three pure functions    | Input and expected output only, with `it.each` tables for accepted and rejected text                                                                          |
+| The three components        | Rendered alone with props. Callbacks are `vi.fn()`, so a test checks what the component asks for, not what the app does with it                               |
+| `App`                       | The real components and functions together, used like a person would: type, click, read the result                                                            |
+| The line to the calculation | One `App` test replaces `splitBill` with `vi.spyOn` and checks that the three numbers arrive in the right order and that whatever comes back is what is shown |
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+**Why only one test replaces a function.** A test with every dependency mocked can pass while the app is broken. I mock where a unit ends (its callbacks, and once the calculation), and let the other `App` tests run the real code.
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://www.frontendmentor.io/guides/hosting-your-solution).
+**Elements are found by role and label**, as a screen reader would find them. A missing label breaks a test.
 
-## Create a custom `README.md`
+**The tests are tested too.** I broke the code on purpose in 17 places, such as swapped arguments, a missing focus call or a wrong rounding, and each one made at least one test fail.
 
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
+### Where I changed the design
 
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
+Some of the design's colours are too faint to meet WCAG 2.2 AA, so I changed these and kept the rest:
 
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
+| What                     | Design                          | Changed to                                                                |
+| ------------------------ | ------------------------------- | ------------------------------------------------------------------------- |
+| Error text               | `#e17052` on white, 3.16:1      | `#b65b42`, 4.60:1 (the orange border stays)                               |
+| "/ person"               | `#7f9d9f` on dark green, 3.61:1 | `#96afb0`, 4.52:1                                                         |
+| The "0" in empty fields  | `#9ebbbd`, 1.92:1               | `#627475`, 4.62:1                                                         |
+| The focused input's edge | green border, 2.10:1            | the same border with a dark green ring around it, so focus is easy to see |
 
-## Submitting your solution
+The disabled Reset button keeps its low contrast. WCAG exempts disabled controls.
 
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://www.frontendmentor.io/guides/how-to-submit-solutions) for tips on how to do this.
+### Decisions the design left open
 
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
+- **Rounding.** The design cuts the tip down ($4.2765 shows as $4.27) but rounds the total ($32.7865 shows as $32.79). I round both, so this build shows **$4.28**.
+- **An empty field is not an error**, it only means there is no result yet. Letters, negative numbers, a bill of 0 and 2.5 people each get their own message. A tip of 0% is fine.
+- **A wrong custom tip** shows its message beside "Select Tip %", in the same place as the other fields. The design has no example of it.
+- **A preset and a custom tip replace each other.** They share one value in the state, so both can't be set.
+- **Reset** is enabled by any input, valid or not, and moves the focus to the bill, because the button disables itself.
 
-## Sharing your solution
+### What tripped me up
 
-There are multiple places you can share your solution:
+**Number inputs hide what was typed.** With `type="number"`, Firefox shows letters but reports an empty value. React then has nothing to clear: Reset sets an empty string on a field that already says it is empty, and the letters stay. The fields are text inputs with `inputmode="decimal"` instead. Phones still show the number keypad, and one tested function decides what counts as a number.
 
-1. Share your solution page in the **#finished-projects** channel of the [community](https://www.frontendmentor.io/community). 
-2. Share on [X (formerly Twitter)](https://x.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in your post. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on [LinkedIn](https://www.linkedin.com/company/frontend-mentor/).
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
+**"-0" as a tip.** While listing cases for `fields.test.ts` I noticed that -0 is not smaller than 0, so a tip of "-0" would have passed my check and shown "-$0.00". The test came first, and now the minus sign itself is what makes a number negative.
 
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback. 
+**A `<legend>` doesn't take part in flex or grid.** I needed the tip's error on the same line as "Select Tip %". Floating the legend turns it into a normal box, and long errors wrap around it.
 
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
+### What I learned
 
-## Got feedback for us?
+**Writing the test first shapes the code.** The tests for the fields were easiest to write as "this text gives this value or this error", and that became the return type:
 
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
+```ts
+export interface Reading {
+  value: number | null;
+  error: string | null;
+}
+```
 
-This challenge is completely free. Please share it with anyone who will find it useful for practice.
+**One value is better than two that must agree.** My first version of this app kept the presets and the custom tip separately and cleared one when the other changed. Here the tip is a single `{ source, text }`, so there is nothing to keep in step and less to test.
 
-**Have fun building!** 🚀
+**`user.paste` helps with controlled inputs.** In a component test the parent is a `vi.fn()`, so the value never updates and typing "12.5" arrives as four separate characters. Pasting sends it in one change.
+
+### Checks
+
+- Pixel comparison with the Figma frames at 375px, 768px and 1440px, empty, filled in and with an error.
+- The whole task with the keyboard alone in Chromium, Firefox and WebKit: Tab, Space and arrow keys, Enter.
+- Widths from 320px to 1920px and a landscape phone, at normal and 200% text size, with errors and with very large amounts: no overflow.
+- axe-core (WCAG 2.2 A/AA): no violations when empty, filled in or showing errors.
+- A scripted run with the Orca screen reader. It reads the result as one sentence. It says an error twice, once as a change and once as the field's description; I kept both because screen readers differ in which one they support.
+
+### Continued development
+
+- Move on to integration and end-to-end tests in the next projects of the path, with the browser checks inside the repository.
+- Let people choose their currency.
+
+### AI Collaboration
+
+I used [Claude Code](https://claude.com/claude-code) as a pair programmer:
+
+- I chose to rebuild the app test-first in React, the component split, where to mock, and to bring the colours up to AA. Claude wrote the tests, then the code and styles, and drafted this README.
+- Scripted checks compared the screens with the Figma frames, broke the code to test the tests, and ran the browser, axe-core and screen reader passes.
+
+## Author
+
+- Frontend Mentor - [@Avi-E-Koenig](https://www.frontendmentor.io/profile/Avi-E-Koenig)
+- GitHub - [@Avi-E-Koenig](https://github.com/Avi-E-Koenig)
